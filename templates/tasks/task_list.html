@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <h2 style="margin: 0;">Мои задачи</h2>
+</div>
+
+<div class="toolbar">
+    <div class="filter-links">
+        <span style="color:#7f8c8d; font-size:14px; margin-right:5px;">Фильтр:</span>
+        <a href="?" class="{% if not current_status %}active{% endif %}">Все</a>
+        <a href="?status=todo" class="{% if current_status == 'todo' %}active{% endif %}">Новая</a>
+        <a href="?status=in_progress" class="{% if current_status == 'in_progress' %}active{% endif %}">В работе</a>
+        <a href="?status=done" class="{% if current_status == 'done' %}active{% endif %}">Выполнена</a>
+    </div>
+    <a href="{% url 'tasks:create' %}" class="btn-create">+ Создать задачу</a>
+</div>
+
+{% if tasks %}
+    <ul class="task-list">
+    {% for task in tasks %}
+        <li>
+            <div>
+                <a href="{% url 'tasks:detail' task.pk %}" class="task-title">{{ task.title }}</a>
+                <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap: 20px;">
+                <span class="task-date">{{ task.created_at|date:"d.m.Y H:i" }}</span>
+                <div class="task-actions">
+                    <a href="{% url 'tasks:update' task.pk %}">Изменить</a>
+                </div>
+            </div>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}">← Назад</a>
+        {% endif %}
+        <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}">Вперед →</a>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="empty-message" style="text-align: center;">
+        <p>У вас пока нет задач.</p>
+        <p style="font-size: 18px; color: #6c3483; font-weight: bold; margin-top: 15px;">
+            Вупсень и Пупсень ждут, когда вы создадите задачу! 🐛
+        </p>
+    </div>
+{% endif %}
+{% endblock %}

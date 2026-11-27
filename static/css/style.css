@@ -1,0 +1,361 @@
+/* --- Стиль "Лунтик" --- */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+body {
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    /* Фон в виде сиреневого неба с облачками */
+    background-color: #f3e5f5;
+    background-image: radial-gradient(circle at 20% 30%, #ffffff 10%, transparent 11%),
+                      radial-gradient(circle at 80% 70%, #ffffff 15%, transparent 16%);
+    background-size: 100px 100px;
+    color: #4a235a;
+    line-height: 1.6;
+}
+
+/* --- Навигация --- */
+nav {
+    background-color: #8e44ad; /* Фиолетовый, как Лунтик */
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-bottom: 5px solid #f1c40f; /* Желтая полоска */
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+nav a:hover {
+    color: #f1c40f;
+}
+
+nav span {
+    color: #e8daef;
+    margin-left: auto;
+    font-size: 14px;
+}
+
+nav button {
+    background-color: #e74c3c; /* Красная кнопка выхода */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background 0.2s;
+}
+
+nav button:hover {
+    background-color: #c0392b;
+}
+
+/* --- Основной контент --- */
+main {
+    max-width: 850px;
+    margin: 40px auto;
+    width: 90%;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(142, 68, 173, 0.2);
+    border: 4px solid #d2b4de; /* Сиреневая обводка */
+}
+
+h2 {
+    margin-top: 0;
+    color: #6c3483;
+    border-bottom: 2px dashed #d2b4de;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+a {
+    color: #8e44ad;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #f1c40f;
+}
+
+/* --- Кнопки и Фильтры --- */
+.toolbar {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filter-links a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4a235a;
+    background: #f3e5f5;
+    border: 2px solid #d2b4de;
+    margin-right: 5px;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.filter-links a:hover, .filter-links a.active {
+    background: #f1c40f; /* Желтый при наведении */
+    border-color: #f1c40f;
+    color: #4a235a;
+}
+
+.btn-create {
+    background: #2ecc71; /* Зеленый, как Вупсень и Пупсень */
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 0 #27ae60; /* Объемная кнопка */
+    border: none;
+    transition: all 0.1s;
+}
+
+.btn-create:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #27ae60;
+    text-decoration: none !important;
+}
+
+/* --- Список задач --- */
+ul.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.task-list li {
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #f9fbf9;
+    border: 2px solid #a9dfbf;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+ul.task-list li:hover {
+    background: #eafaf1;
+    border-color: #2ecc71;
+}
+
+.task-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #145a32;
+    margin-right: 10px;
+}
+
+.task-date {
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+}
+
+/* --- Бейджи статусов --- */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Новая - Голубая */
+.badge-todo {
+    background: #d6eaf8;
+    color: #2874a6;
+    border: 2px solid #85c1e9;
+}
+
+/* В работе - Желтая (как Вупсень) */
+.badge-in_progress {
+    background: #fcf3cf;
+    color: #b7950b;
+    border: 2px solid #f7dc6f;
+}
+
+/* Выполнена - Зеленая (как Пупсень) */
+.badge-done {
+    background: #d5f5e3;
+    color: #1d8348;
+    border: 2px solid #82e0aa;
+}
+
+/* --- Формы --- */
+form p {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #6c3483;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+    padding: 12px 15px;
+    background: #fdfefe;
+    border: 2px solid #d2b4de;
+    border-radius: 10px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    color: #4a235a;
+    transition: all 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #8e44ad;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(142, 68, 173, 0.2);
+    background: #ffffff;
+}
+
+button[type="submit"] {
+    background: #8e44ad;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 0 #6c3483;
+    transition: all 0.1s;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #6c3483;
+}
+
+.btn-cancel {
+    display: inline-block;
+    margin-left: 15px;
+    color: #7f8c8d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-cancel:hover {
+    color: #e74c3c;
+}
+
+/* --- Ошибки форм --- */
+.errorlist {
+    color: #e74c3c;
+    margin: 5px 0;
+    padding-left: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* --- Пагинация --- */
+.pagination {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #d2b4de;
+    text-align: center;
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.pagination a {
+    margin: 0 10px;
+    font-weight: bold;
+    color: #8e44ad;
+    font-size: 15px;
+}
+
+.pagination a:hover {
+    color: #f1c40f;
+}
+
+/* --- Сообщения --- */
+.empty-message {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 40px 0;
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* =======================================================
+   БЛОК ДЛЯ КАРТИНОК ПО БОКАМ (ВУПСЕНЬ, ПЧЕЛА, КУЗЯ)
+   ======================================================= */
+
+.side-img {
+    position: fixed; 
+    width: 250px; /* Размер картинок (можно уменьшить до 200px) */
+    z-index: 10; 
+    pointer-events: none; /* Чтобы не мешали кликам */
+    transition: transform 0.3s ease;
+    mix-blend-mode: multiply; /* Убирает остатки белого фона */
+}
+
+/* Эффект при наведении */
+.side-img:hover {
+    transform: scale(1.05) rotate(-5deg);
+}
+
+/* --- ВУПСЕНЬ (Слева) --- */
+.left-img {
+    left: 10px; 
+    bottom: 10px; 
+}
+
+/* --- ПЧЕЛА И КУЗЯ (Справа) --- */
+.right-img {
+    right: 10px; 
+}
+
+/* Пчела - выше */
+.top-right {
+    top: 100px; 
+}
+
+/* Кузя - ниже */
+.bottom-right {
+    bottom: 10px; 
+}

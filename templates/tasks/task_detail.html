@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+
+<p><strong>Статус:</strong> <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span></p>
+<p><strong>Описание:</strong><br> {{ task.description|default:"<span style='color:#999'>Нет описания</span>"|safe }}</p>
+<p><strong>Создана:</strong> <span class="task-date">{{ task.created_at }}</span></p>
+<p><strong>Обновлена:</strong> <span class="task-date">{{ task.updated_at }}</span></p>
+
+<div style="margin-top: 30px;">
+    <a href="{% url 'tasks:list' %}" class="btn-cancel" style="margin-left:0;">← Назад к списку</a>
+</div>
+<div style="margin-top: 20px;">
+    <a href="{% url 'tasks:update' task.pk %}" style="display:inline-block; padding: 9px 18px; background:#8e6ccf; color:white; border-radius:4px; text-decoration:none; font-weight:600; margin-right:10px;">Редактировать</a>
+    <a href="{% url 'tasks:delete' task.pk %}" style="display:inline-block; padding: 9px 18px; background:#5c5c66; color:white; border-radius:4px; text-decoration:none; font-weight:600;">Удалить</a>
+</div>
+{% endblock %}
