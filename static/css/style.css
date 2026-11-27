@@ -327,7 +327,7 @@ button[type="submit"]:hover {
 
 .side-img {
     position: fixed; 
-    width: 250px; /* Размер картинок (можно уменьшить до 200px) */
+    width: 350px; /* Размер картинок */
     z-index: 10; 
     pointer-events: none; /* Чтобы не мешали кликам */
     transition: transform 0.3s ease;
